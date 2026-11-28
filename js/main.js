@@ -89,16 +89,26 @@ function initMobileMenu() {
  */
 function initActiveNavLink() {
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  const currentSearch = decodeURIComponent(window.location.search || '');
+  const isWinterEdit = currentPath === 'shop.html' && currentSearch.includes('Winter Collection');
   const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
 
   navLinks.forEach(link => {
     const href = link.getAttribute('href');
-    if (!href) return;
-    
-    // Normalize href (remove query params or relative paths)
-    const linkPath = href.split('?')[0].split('/').pop();
+    if (!href || href === '#') return;
 
-    if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
+    const [rawPath, rawQuery] = href.split('?');
+    const linkPath = rawPath.split('/').pop();
+    const isLinkWinter = rawQuery && decodeURIComponent(rawQuery).includes('Winter Collection');
+
+    let isMatch = false;
+    if (isWinterEdit) {
+      isMatch = Boolean(isLinkWinter);
+    } else if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
+      isMatch = !isLinkWinter;
+    }
+
+    if (isMatch) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
     } else {
@@ -207,7 +217,7 @@ function showToast(message, type = 'success', duration = 3500) {
 function initNewsletter() {
   const forms = document.querySelectorAll('.newsletter-form');
   forms.forEach(form => {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const emailInput = form.querySelector('input[type="email"]');
       if (!emailInput) return;
@@ -221,7 +231,12 @@ function initNewsletter() {
         return;
       }
 
-      // Success
+      if (typeof saveNewsletterSubscriber === 'function') {
+        try {
+          await saveNewsletterSubscriber(email);
+        } catch (err) {}
+      }
+
       showToast('Shukriya! You are subscribed for VIP drops & styling notes.', 'success');
       form.reset();
     });

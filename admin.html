@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Operations Hub — The Modest Edit | Real-time Firebase Orders</title>
+  <title>Operations Hub &amp; Orders Portal — The Modest Edit</title>
   <meta name="robots" content="noindex, nofollow">
 
   <!-- Google Fonts -->
@@ -31,11 +31,7 @@
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: var(--font-sans);
@@ -44,6 +40,133 @@
       line-height: 1.5;
       min-height: 100vh;
     }
+
+    /* Admin Login Gate Screen */
+    .admin-gate-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #FAF6F0 0%, #F5EFE6 100%);
+    }
+
+    .admin-gate-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 36px 32px;
+      box-shadow: 0 16px 40px rgba(45, 45, 45, 0.08);
+    }
+
+    .gate-badge {
+      display: inline-block;
+      background: var(--bg-cream);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .gate-title {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      color: var(--text-charcoal);
+      margin-bottom: 6px;
+    }
+
+    .gate-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .gate-field {
+      margin-bottom: 14px;
+    }
+
+    .gate-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-charcoal);
+    }
+
+    .gate-field input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      background: #FDFBF8;
+    }
+
+    .gate-field input:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    .gate-alert {
+      background: #FFF5F5;
+      color: #C92A2A;
+      border: 1px solid #FFC9C9;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .gate-alert.is-info {
+      background: #EBFBEE;
+      color: #2B8A3E;
+      border-color: #C8F5CC;
+    }
+
+    .gate-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+
+    .gate-btn:hover { background: var(--primary-dark); }
+
+    .gate-google-btn {
+      width: 100%;
+      padding: 10px;
+      background: #FFFFFF;
+      color: var(--text-charcoal);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .gate-google-btn:hover { border-color: var(--primary); }
 
     /* Top Admin Header */
     .admin-header {
@@ -58,7 +181,7 @@
     .admin-nav {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -123,14 +246,15 @@
     .nav-links-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       font-size: 13px;
       font-weight: 600;
       border-radius: 6px;
@@ -156,8 +280,17 @@
       color: #FFFFFF;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-danger-outline {
+      background: #FFF5F5;
+      color: #C92A2A;
+      border-color: #FFC9C9;
+    }
+
+    .btn-danger-outline:hover {
+      background: #C92A2A;
+      color: #FFFFFF;
     }
 
     /* Main Container */
@@ -168,6 +301,11 @@
     }
 
     .portal-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-bottom: 24px;
     }
 
@@ -187,9 +325,9 @@
     /* Metrics Grid */
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .metric-card {
@@ -205,18 +343,16 @@
     .metric-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
       background: var(--primary);
     }
 
     .metric-label {
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
@@ -229,9 +365,36 @@
     }
 
     .metric-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 4px;
+    }
+
+    /* Section Tabs */
+    .portal-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .portal-tab-btn {
+      padding: 10px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .portal-tab-btn.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
     }
 
     /* Operations Control Bar */
@@ -264,12 +427,9 @@
       border: 1px solid var(--border-color);
       border-radius: 6px;
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    .search-input:focus {
-      border-color: var(--primary);
-    }
+    .search-input:focus { border-color: var(--primary); }
 
     .filter-select {
       padding: 9px 14px;
@@ -281,17 +441,14 @@
       cursor: pointer;
     }
 
-    .filter-select:focus {
-      border-color: var(--primary);
-    }
-
     .actions-group {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Orders Table */
+    /* Tables */
     .table-card {
       background: #FFFFFF;
       border: 1px solid var(--border-color);
@@ -300,9 +457,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
     }
 
-    .table-responsive {
-      overflow-x: auto;
-    }
+    .table-responsive { overflow-x: auto; }
 
     .orders-table {
       width: 100%;
@@ -329,9 +484,7 @@
       vertical-align: middle;
     }
 
-    .orders-table tr:hover {
-      background: #FDFBF8;
-    }
+    .orders-table tr:hover { background: #FDFBF8; }
 
     .order-id-badge {
       font-weight: 700;
@@ -374,9 +527,7 @@
       border-color: #25D366;
     }
 
-    .items-summary {
-      max-width: 280px;
-    }
+    .items-summary { max-width: 280px; }
 
     .item-chip {
       display: inline-block;
@@ -407,177 +558,437 @@
       cursor: pointer;
     }
 
-    .status-select.pending {
-      background: #FFF4E6;
-      color: var(--status-pending);
-      border-color: #FFE0B2;
+    .status-select.pending { background: #FFF4E6; color: var(--status-pending); border-color: #FFE0B2; }
+    .status-select.confirmed { background: #E7F5FF; color: var(--status-confirmed); border-color: #C5E6FF; }
+    .status-select.dispatched { background: #F3E8FF; color: var(--status-dispatched); border-color: #E2C7FF; }
+    .status-select.delivered { background: #EBFBEE; color: var(--status-delivered); border-color: #C8F5CC; }
+    .status-select.cancelled { background: #FFE3E3; color: var(--status-cancelled); border-color: #FFC9C9; }
+
+    .delete-row-btn {
+      background: transparent;
+      border: 1px solid #FFC9C9;
+      color: #C92A2A;
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .status-select.confirmed {
-      background: #E7F5FF;
-      color: var(--status-confirmed);
-      border-color: #C5E6FF;
+    .delete-row-btn:hover {
+      background: #C92A2A;
+      color: #FFFFFF;
     }
 
-    .status-select.dispatched {
-      background: #F3E8FF;
-      color: var(--status-dispatched);
-      border-color: #E2C7FF;
-    }
-
-    .status-select.delivered {
-      background: #EBFBEE;
-      color: var(--status-delivered);
-      border-color: #C8F5CC;
-    }
-
-    .status-select.cancelled {
-      background: #FFE3E3;
-      color: var(--status-cancelled);
-      border-color: #FFC9C9;
-    }
-
-    /* Empty State */
     .empty-orders {
       text-align: center;
       padding: 60px 20px;
       color: var(--text-muted);
     }
 
-    .empty-icon {
-      font-size: 44px;
-      margin-bottom: 12px;
-    }
-
-    .empty-title {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-charcoal);
-      margin-bottom: 6px;
-    }
+    .empty-icon { font-size: 44px; margin-bottom: 12px; }
+    .empty-title { font-size: 18px; font-weight: 600; color: var(--text-charcoal); margin-bottom: 6px; }
   </style>
 </head>
 <body>
 
-  <!-- Admin Sticky Header -->
-  <header class="admin-header">
-    <div class="admin-nav">
-      <a href="index.html" class="admin-brand">
-        <span class="brand-title">The Modest Edit</span>
-        <span class="admin-badge">Admin Portal</span>
-      </a>
+  <!-- Admin Authentication Gate (Shown until verified as Store Admin) -->
+  <div id="adminAuthGate" class="admin-gate-wrapper">
+    <div class="admin-gate-card">
+      <span class="gate-badge">Restricted Access</span>
+      <h1 class="gate-title">Operations Hub Sign In</h1>
+      <p class="gate-sub" id="adminGateSubtitle">
+        Sign in with the authorized store administrator account (<code>gkabeersoomro@gmail.com</code>) to manage live customer orders.
+      </p>
 
-      <div class="backend-pill" id="backendPill">
-        <span class="dot"></span>
-        <span>Firebase Cloud Backend: Connected</span>
-      </div>
+      <div id="adminGateAlert" class="gate-alert"></div>
 
-      <div class="nav-links-right">
-        <a href="index.html" class="btn btn-outline" target="_blank">🌐 View Store</a>
-        <a href="checkout.html" class="btn btn-outline" target="_blank">🛒 Test Checkout</a>
-        <a href="assignment.html" class="btn btn-outline" target="_blank">📄 Assignment Report</a>
+      <form id="adminLoginForm">
+        <div class="gate-field">
+          <label for="adminLoginEmail">Administrator Email</label>
+          <input type="email" id="adminLoginEmail" value="gkabeersoomro@gmail.com" required>
+        </div>
+
+        <div class="gate-field">
+          <label for="adminLoginPassword" id="adminPassLabel">Password</label>
+          <input type="password" id="adminLoginPassword" placeholder="Enter your admin password" minlength="6" required>
+        </div>
+
+        <button type="submit" class="gate-btn" id="btnAdminSignIn">Unlock Operations Hub</button>
+      </form>
+
+      <button type="button" class="gate-google-btn" id="btnAdminGoogleSignIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <span>Sign in with Google</span>
+      </button>
+
+      <div style="text-align: center; margin-top: 18px;">
+        <a href="index.html" style="font-size: 12.5px; color: var(--primary); text-decoration: none; font-weight: 600;">&larr; Return to Storefront</a>
       </div>
     </div>
-  </header>
+  </div>
 
-  <main class="admin-main">
-    <div class="portal-banner">
-      <h1>Operations Hub &amp; Real-time Orders</h1>
-      <p>Live order synchronization powered by Google Firebase Cloud Firestore (Project: <code>the-modest-edit</code>).</p>
-    </div>
+  <!-- Authenticated Admin Workspace -->
+  <div id="adminDashboardWrapper" style="display: none;">
+    <header class="admin-header">
+      <div class="admin-nav">
+        <a href="index.html" class="admin-brand">
+          <span class="brand-title">The Modest Edit</span>
+          <span class="admin-badge">Operations Hub</span>
+        </a>
 
-    <!-- Live Metrics Grid -->
-    <div class="metrics-grid">
-      <div class="metric-card">
-        <div class="metric-label">Total Orders</div>
-        <div class="metric-value" id="metricTotalOrders">0</div>
-        <div class="metric-sub">Across Pakistan</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Gross Revenue</div>
-        <div class="metric-value" id="metricRevenue">Rs. 0</div>
-        <div class="metric-sub">Verified Cash on Delivery</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Pending Fulfillment</div>
-        <div class="metric-value" id="metricPending" style="color: var(--status-pending);">0</div>
-        <div class="metric-sub">Awaiting Dispatch</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Completed Deliveries</div>
-        <div class="metric-value" id="metricDelivered" style="color: var(--status-delivered);">0</div>
-        <div class="metric-sub">Delivered &amp; Paid</div>
-      </div>
-    </div>
+        <div class="backend-pill" id="backendPill">
+          <span class="dot"></span>
+          <span>Firebase Cloud Connected</span>
+        </div>
 
-    <!-- Controls Bar -->
-    <div class="controls-bar">
-      <div class="search-filter-group">
-        <input type="text" id="orderSearchInput" class="search-input" placeholder="Search by Order ID, Name, Phone or City...">
-        <select id="statusFilterSelect" class="filter-select">
-          <option value="all">All Statuses</option>
-          <option value="Pending">Pending</option>
-          <option value="Confirmed">Confirmed</option>
-          <option value="Dispatched">Dispatched</option>
-          <option value="Delivered">Delivered</option>
-          <option value="Cancelled">Cancelled</option>
-        </select>
+        <div class="nav-links-right">
+          <a href="index.html" class="btn btn-outline" target="_blank">🌐 Live Store</a>
+          <a href="shop.html" class="btn btn-outline" target="_blank">🛍️ Catalog</a>
+          <button type="button" class="btn btn-danger-outline" id="btnAdminSignOut">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="portal-banner">
+        <div>
+          <h1>Store Operations &amp; Live Orders</h1>
+          <p>Real-time synchronization powered by Google Cloud Firestore (<code>the-modest-edit</code>).</p>
+        </div>
       </div>
 
-      <div class="actions-group">
-        <button type="button" class="btn btn-outline" id="btnCreateSampleOrder">➕ Create Demo Order</button>
-        <button type="button" class="btn btn-primary" id="btnExportCSV">📥 Export CSV</button>
+      <!-- Live Metrics Grid -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Total Orders</div>
+          <div class="metric-value" id="metricTotalOrders">0</div>
+          <div class="metric-sub">Nationwide COD &amp; Prepaid</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Gross Revenue</div>
+          <div class="metric-value" id="metricRevenue">Rs. 0</div>
+          <div class="metric-sub">Total Order Volume</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Pending Fulfillment</div>
+          <div class="metric-value" id="metricPending" style="color: var(--status-pending);">0</div>
+          <div class="metric-sub">Awaiting Hyderabad Dispatch</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Completed Deliveries</div>
+          <div class="metric-value" id="metricDelivered" style="color: var(--status-delivered);">0</div>
+          <div class="metric-sub">Delivered &amp; Settled</div>
+        </div>
       </div>
-    </div>
 
-    <!-- Orders Table Card -->
-    <div class="table-card">
-      <div class="table-responsive">
-        <table class="orders-table">
-          <thead>
-            <tr>
-              <th>Order ID</th>
-              <th>Date &amp; Time</th>
-              <th>Customer Details</th>
-              <th>Items Ordered</th>
-              <th>Total Bill</th>
-              <th>Live Status</th>
-            </tr>
-          </thead>
-          <tbody id="ordersTableBody">
-            <!-- Dynamically populated via Firebase -->
-          </tbody>
-        </table>
+      <!-- Tabs -->
+      <div class="portal-tabs">
+        <button type="button" class="portal-tab-btn is-active" data-tab="ordersTabPanel">📦 Live Orders (<span id="tabCountOrders">0</span>)</button>
+        <button type="button" class="portal-tab-btn" data-tab="messagesTabPanel">💬 Customer Inquiries (<span id="tabCountMessages">0</span>)</button>
+        <button type="button" class="portal-tab-btn" data-tab="subscribersTabPanel">📧 VIP Subscribers (<span id="tabCountSubscribers">0</span>)</button>
       </div>
-      <div id="emptyOrdersState" class="empty-orders" style="display: none;">
-        <div class="empty-icon">📦</div>
-        <div class="empty-title">No orders found</div>
-        <p>Go to <a href="shop.html" target="_blank" style="color: var(--primary);">Shop</a> and checkout on <a href="checkout.html" target="_blank" style="color: var(--primary);">checkout.html</a> or click "Create Demo Order" above.</p>
-      </div>
-    </div>
-  </main>
+
+      <!-- TAB 1: ORDERS -->
+      <section id="ordersTabPanel" class="portal-tab-panel">
+        <div class="controls-bar">
+          <div class="search-filter-group">
+            <input type="text" id="orderSearchInput" class="search-input" placeholder="Search by Order ID, Name, Phone or City...">
+            <select id="statusFilterSelect" class="filter-select">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Dispatched">Dispatched</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="actions-group">
+            <button type="button" class="btn btn-outline" id="btnCreateSampleOrder">➕ Create Test Order</button>
+            <button type="button" class="btn btn-primary" id="btnExportCSV">📥 Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Customer Details</th>
+                  <th>Items Ordered</th>
+                  <th>Total Bill</th>
+                  <th>Fulfillment Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+          <div id="emptyOrdersState" class="empty-orders" style="display: none;">
+            <div class="empty-icon">📦</div>
+            <div class="empty-title">No orders yet</div>
+            <p>Orders placed on <a href="checkout.html" target="_blank" style="color: var(--primary);">checkout.html</a> appear here in real time.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MESSAGES -->
+      <section id="messagesTabPanel" class="portal-tab-panel" style="display: none;">
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Subject</th>
+                  <th>Message</th>
+                  <th>Contact</th>
+                </tr>
+              </thead>
+              <tbody id="messagesTableBody"></tbody>
+            </table>
+          </div>
+          <div id="emptyMessagesState" class="empty-orders" style="display: none;">
+            <div class="empty-icon">💬</div>
+            <div class="empty-title">No customer inquiries yet</div>
+            <p>Messages submitted via the Contact page will appear here live.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SUBSCRIBERS -->
+      <section id="subscribersTabPanel" class="portal-tab-panel" style="display: none;">
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Subscriber Email</th>
+                  <th>Joined Date</th>
+                </tr>
+              </thead>
+              <tbody id="subscribersTableBody"></tbody>
+            </table>
+          </div>
+          <div id="emptySubscribersState" class="empty-orders" style="display: none;">
+            <div class="empty-icon">📧</div>
+            <div class="empty-title">No newsletter subscribers yet</div>
+            <p>VIP waitlist emails collected from the storefront appear here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
   <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
 
-  <!-- Admin Script Logic -->
   <script>
     let allOrders = [];
+    let allMessages = [];
+    let allSubscribers = [];
+    let listenersInitialized = false;
 
     document.addEventListener('DOMContentLoaded', () => {
-      initAdminDashboard();
+      checkAdminAccess();
+      setupAdminGateEvents();
+      setupPortalTabs();
     });
 
+    function isAuthorizedAdminSession() {
+      const user = window.TME_AUTH && window.TME_AUTH.getUser();
+      return Boolean(user && user.email && user.email.toLowerCase() === TME_ADMIN_EMAIL);
+    }
+
+    async function checkAdminAccess() {
+      const gate = document.getElementById('adminAuthGate');
+      const dashboard = document.getElementById('adminDashboardWrapper');
+
+      if (isAuthorizedAdminSession()) {
+        gate.style.display = 'none';
+        dashboard.style.display = 'block';
+        initAdminDashboard();
+        return;
+      }
+
+      gate.style.display = 'flex';
+      dashboard.style.display = 'none';
+
+      // Check if admin account exists yet in Firestore so first-time setup is smooth
+      if (window.TME_AUTH) {
+        const existingAdmin = await window.TME_AUTH.fetchProfile(TME_ADMIN_EMAIL);
+        if (!existingAdmin) {
+          const alertBox = document.getElementById('adminGateAlert');
+          const passLabel = document.getElementById('adminPassLabel');
+          const btnSign = document.getElementById('btnAdminSignIn');
+          alertBox.textContent = 'First-time setup: Choose a password below to secure your Admin Portal.';
+          alertBox.className = 'gate-alert is-info';
+          alertBox.style.display = 'block';
+          passLabel.textContent = 'Create Admin Password (min 6 chars)';
+          btnSign.textContent = 'Activate & Open Operations Hub';
+        }
+      }
+    }
+
+    function setupAdminGateEvents() {
+      const form = document.getElementById('adminLoginForm');
+      const alertBox = document.getElementById('adminGateAlert');
+      const btnGoogle = document.getElementById('btnAdminGoogleSignIn');
+      const btnSignOut = document.getElementById('btnAdminSignOut');
+
+      const showAlert = (msg) => {
+        alertBox.textContent = msg;
+        alertBox.className = 'gate-alert';
+        alertBox.style.display = 'block';
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox.style.display = 'none';
+
+        const email = document.getElementById('adminLoginEmail').value.trim().toLowerCase();
+        const password = document.getElementById('adminLoginPassword').value;
+
+        if (email !== TME_ADMIN_EMAIL) {
+          showAlert('Access denied: Only the store administrator email is permitted.');
+          return;
+        }
+
+        const btn = document.getElementById('btnAdminSignIn');
+        btn.disabled = true;
+
+        try {
+          const existing = await window.TME_AUTH.fetchProfile(email);
+          const passHash = await window.TME_AUTH.hashPassword(password);
+
+          if (typeof fbAuth !== 'undefined' && fbAuth) {
+            try {
+              if (!existing) {
+                const cred = await fbAuth.createUserWithEmailAndPassword(email, password);
+                await window.TME_AUTH.saveProfile({
+                  uid: cred.user.uid,
+                  name: 'Ghulam Kabir',
+                  email,
+                  phone: '0316-8465697',
+                  passwordHash: passHash,
+                  role: 'admin',
+                  createdAt: new Date().toISOString()
+                });
+              } else {
+                await fbAuth.signInWithEmailAndPassword(email, password);
+              }
+            } catch (fbErr) {
+              if (existing && existing.passwordHash && existing.passwordHash !== passHash) {
+                showAlert('Incorrect administrator password.');
+                return;
+              }
+            }
+          }
+
+          if (!existing) {
+            await window.TME_AUTH.saveProfile({
+              name: 'Ghulam Kabir',
+              email,
+              phone: '0316-8465697',
+              passwordHash: passHash,
+              role: 'admin',
+              createdAt: new Date().toISOString()
+            });
+          } else if (existing.passwordHash && existing.passwordHash !== passHash) {
+            showAlert('Incorrect administrator password.');
+            return;
+          }
+
+          window.TME_AUTH.saveSession({
+            name: 'Ghulam Kabir',
+            email,
+            phone: '0316-8465697',
+            role: 'admin'
+          });
+          checkAdminAccess();
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      if (btnGoogle) {
+        btnGoogle.addEventListener('click', async () => {
+          if (typeof fbAuth === 'undefined' || !fbAuth) {
+            showAlert('Google Sign-In requires Firebase Auth to be loaded online.');
+            return;
+          }
+          try {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            const res = await fbAuth.signInWithPopup(provider);
+            const email = (res.user.email || '').toLowerCase();
+            if (email !== TME_ADMIN_EMAIL) {
+              await fbAuth.signOut();
+              showAlert(`Signed in as ${email}, which is not authorized for Admin access.`);
+              return;
+            }
+            window.TME_AUTH.saveSession({
+              uid: res.user.uid,
+              name: res.user.displayName || 'Ghulam Kabir',
+              email,
+              phone: '0316-8465697',
+              role: 'admin'
+            });
+            checkAdminAccess();
+          } catch (err) {
+            showAlert(err.message || 'Google Sign-In failed. Use Email & Password above.');
+          }
+        });
+      }
+
+      if (btnSignOut) {
+        btnSignOut.addEventListener('click', () => {
+          if (typeof fbAuth !== 'undefined' && fbAuth) {
+            try { fbAuth.signOut(); } catch (e) {}
+          }
+          window.TME_AUTH.signOut();
+          checkAdminAccess();
+        });
+      }
+    }
+
+    function setupPortalTabs() {
+      const tabBtns = document.querySelectorAll('.portal-tab-btn');
+      const panels = document.querySelectorAll('.portal-tab-panel');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('is-active'));
+          panels.forEach(p => p.style.display = 'none');
+          btn.classList.add('is-active');
+          const target = document.getElementById(btn.dataset.tab);
+          if (target) target.style.display = 'block';
+        });
+      });
+    }
+
     function initAdminDashboard() {
+      if (listenersInitialized) return;
+      listenersInitialized = true;
+
       const searchInput = document.getElementById('orderSearchInput');
       const filterSelect = document.getElementById('statusFilterSelect');
       const btnSample = document.getElementById('btnCreateSampleOrder');
       const btnExport = document.getElementById('btnExportCSV');
 
-      // Listen for orders in real time from Firebase
       if (typeof listenToOrders === 'function') {
         listenToOrders((orders) => {
           allOrders = orders || [];
@@ -586,21 +997,33 @@
         });
       }
 
-      // Filter & Search events
+      if (typeof listenToMessages === 'function') {
+        listenToMessages((msgs) => {
+          allMessages = msgs || [];
+          renderMessages();
+        });
+      }
+
+      if (typeof listenToSubscribers === 'function') {
+        listenToSubscribers((subs) => {
+          allSubscribers = subs || [];
+          renderSubscribers();
+        });
+      }
+
       searchInput.addEventListener('input', renderOrders);
       filterSelect.addEventListener('change', renderOrders);
 
-      // Create Demo Order button
       btnSample.addEventListener('click', async () => {
         const sampleOrder = {
           orderId: 'TME-' + Math.floor(1000 + Math.random() * 9000),
           fullName: 'Areeba Siddiqui',
           phone: '0316-8465697',
-          email: 'areeba.sample@gmail.com',
+          email: 'areeba.customer@gmail.com',
           address: 'House #42, Street 8, Defence Phase 5',
           city: 'Karachi',
           postalCode: '75500',
-          notes: 'Please ring bell twice upon arrival',
+          notes: 'Call before delivery',
           subtotal: 7300,
           shipping: 0,
           total: 7300,
@@ -611,30 +1034,24 @@
           ],
           date: new Date().toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' })
         };
-
         if (typeof saveOrderToFirebase === 'function') {
           await saveOrderToFirebase(sampleOrder);
         }
       });
 
-      // Export CSV
       btnExport.addEventListener('click', () => {
         if (allOrders.length === 0) {
           alert('No orders to export.');
           return;
         }
-
         let csvContent = 'data:text/csv;charset=utf-8,';
         csvContent += 'Order ID,Date,Customer Name,Phone,City,Address,Total (PKR),Status,Items\n';
-
         allOrders.forEach(o => {
           const itemsStr = (o.items || []).map(i => `${i.name} (${i.quantity || 1})`).join('; ');
           csvContent += `"${o.orderId || o.id}","${o.date || ''}","${o.fullName || ''}","${o.phone || ''}","${o.city || ''}","${(o.address || '').replace(/"/g, '""')}","${o.total || 0}","${o.status || 'Pending'}","${itemsStr}"\n`;
         });
-
-        const encodedUri = encodeURI(csvContent);
         const link = document.createElement('a');
-        link.setAttribute('href', encodedUri);
+        link.setAttribute('href', encodeURI(csvContent));
         link.setAttribute('download', `The_Modest_Edit_Orders_${Date.now()}.csv`);
         document.body.appendChild(link);
         link.click();
@@ -648,9 +1065,11 @@
       const query = document.getElementById('orderSearchInput').value.toLowerCase().trim();
       const statusFilter = document.getElementById('statusFilterSelect').value;
 
+      document.getElementById('tabCountOrders').textContent = allOrders.length;
+
       const filtered = allOrders.filter(o => {
         const matchesStatus = statusFilter === 'all' || (o.status || 'Pending') === statusFilter;
-        const matchesQuery = !query || 
+        const matchesQuery = !query ||
           (o.orderId && o.orderId.toLowerCase().includes(query)) ||
           (o.fullName && o.fullName.toLowerCase().includes(query)) ||
           (o.phone && o.phone.toLowerCase().includes(query)) ||
@@ -669,38 +1088,30 @@
         const orderId = order.orderId || order.id || 'N/A';
         const cleanPhone = (order.phone || '').replace(/[^0-9]/g, '');
         const waPhone = cleanPhone.startsWith('0') ? '92' + cleanPhone.substring(1) : (cleanPhone.startsWith('92') ? cleanPhone : '92' + cleanPhone);
-        const waText = encodeURIComponent(`Assalam-o-Alaikum ${order.fullName || 'Valued Customer'}, this is Kabir from The Modest Edit regarding your order #${orderId}.`);
+        const waText = encodeURIComponent(`Assalam-o-Alaikum ${order.fullName || 'Valued Customer'}, this is The Modest Edit regarding your order #${orderId}.`);
 
-        const itemsHtml = (order.items && order.items.length) 
+        const itemsHtml = (order.items && order.items.length)
           ? order.items.map(it => `<span class="item-chip">${it.name} &times; ${it.quantity || 1}</span>`).join('')
-          : '<span class="item-chip">General Package</span>';
+          : '<span class="item-chip">Package</span>';
 
         const statusClass = (order.status || 'pending').toLowerCase();
 
         return `
           <tr>
-            <td>
-              <span class="order-id-badge">#${orderId}</span>
-            </td>
-            <td>
-              <span style="font-size: 12px; color: var(--text-muted);">${order.date || 'Recent'}</span>
-            </td>
+            <td><span class="order-id-badge">#${orderId}</span></td>
+            <td><span style="font-size: 12px; color: var(--text-muted);">${order.date || 'Recent'}</span></td>
             <td>
               <div class="customer-info">
                 <strong>${order.fullName || 'Guest Customer'}</strong>
                 <span>📍 ${order.city || 'Pakistan'}, ${order.address || ''}</span>
                 <span>📞 ${order.phone || 'N/A'}</span>
-                <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" class="whatsapp-btn">
+                <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener" class="whatsapp-btn">
                   💬 WhatsApp Customer
                 </a>
               </div>
             </td>
-            <td>
-              <div class="items-summary">${itemsHtml}</div>
-            </td>
-            <td>
-              <span class="price-total">Rs. ${(order.total || 0).toLocaleString()}</span>
-            </td>
+            <td><div class="items-summary">${itemsHtml}</div></td>
+            <td><span class="price-total">Rs. ${(order.total || 0).toLocaleString()}</span></td>
             <td>
               <select class="status-select ${statusClass}" onchange="changeStatus('${orderId}', this.value, this)">
                 <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>⏳ Pending</option>
@@ -710,22 +1121,63 @@
                 <option value="Cancelled" ${order.status === 'Cancelled' ? 'selected' : ''}>❌ Cancelled</option>
               </select>
             </td>
+            <td>
+              <button type="button" class="delete-row-btn" onclick="removeOrder('${orderId}')" title="Delete order">🗑️</button>
+            </td>
           </tr>
         `;
       }).join('');
     }
 
+    function renderMessages() {
+      const tbody = document.getElementById('messagesTableBody');
+      const empty = document.getElementById('emptyMessagesState');
+      document.getElementById('tabCountMessages').textContent = allMessages.length;
+
+      if (!allMessages.length) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+      tbody.innerHTML = allMessages.map(m => `
+        <tr>
+          <td style="white-space: nowrap; color: var(--text-muted); font-size: 12px;">${m.date || 'Recent'}</td>
+          <td><strong>${m.name || 'Visitor'}</strong><br><span style="font-size: 12px; color: var(--text-muted);">${m.email || ''}</span></td>
+          <td><span class="item-chip">${m.subject || 'Inquiry'}</span></td>
+          <td style="max-width: 360px;">${m.message || ''}</td>
+          <td><a href="mailto:${m.email || ''}" class="btn btn-outline" style="font-size: 11px; padding: 4px 10px;">Reply Email</a></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderSubscribers() {
+      const tbody = document.getElementById('subscribersTableBody');
+      const empty = document.getElementById('emptySubscribersState');
+      document.getElementById('tabCountSubscribers').textContent = allSubscribers.length;
+
+      if (!allSubscribers.length) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+      tbody.innerHTML = allSubscribers.map(s => `
+        <tr>
+          <td><strong>${s.email}</strong></td>
+          <td style="color: var(--text-muted); font-size: 12px;">${s.date || 'Recent'}</td>
+        </tr>
+      `).join('');
+    }
+
     function updateMetrics() {
       document.getElementById('metricTotalOrders').textContent = allOrders.length;
-      
       const revenue = allOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
       document.getElementById('metricRevenue').textContent = 'Rs. ' + revenue.toLocaleString();
-
-      const pending = allOrders.filter(o => !o.status || o.status === 'Pending').length;
-      document.getElementById('metricPending').textContent = pending;
-
-      const delivered = allOrders.filter(o => o.status === 'Delivered').length;
-      document.getElementById('metricDelivered').textContent = delivered;
+      document.getElementById('metricPending').textContent = allOrders.filter(o => !o.status || o.status === 'Pending').length;
+      document.getElementById('metricDelivered').textContent = allOrders.filter(o => o.status === 'Delivered').length;
     }
 
     async function changeStatus(orderId, newStatus, selectEl) {
@@ -733,12 +1185,21 @@
       if (typeof updateOrderStatus === 'function') {
         await updateOrderStatus(orderId, newStatus);
       }
-      // Update local memory
       const target = allOrders.find(o => (o.orderId || o.id) === orderId);
       if (target) {
         target.status = newStatus;
         updateMetrics();
       }
+    }
+
+    async function removeOrder(orderId) {
+      if (!confirm(`Delete order #${orderId} permanently?`)) return;
+      if (typeof deleteOrderFromFirebase === 'function') {
+        await deleteOrderFromFirebase(orderId);
+      }
+      allOrders = allOrders.filter(o => (o.orderId || o.id) !== orderId);
+      renderOrders();
+      updateMetrics();
     }
   </script>
 </body>

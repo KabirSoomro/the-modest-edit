@@ -1,7 +1,7 @@
 /**
  * THE MODEST EDIT — Firebase Cloud Integration Engine
  * Project ID: the-modest-edit
- * Database: Cloud Firestore + Realtime Database
+ * Services: Cloud Firestore, Realtime Database & Firebase Authentication
  */
 
 const firebaseConfig = {
@@ -15,51 +15,87 @@ const firebaseConfig = {
   measurementId: "G-71WCTR41F9"
 };
 
+// Authorized store administrator email
+const TME_ADMIN_EMAIL = 'gkabeersoomro@gmail.com';
+
 // Global Firebase handles
 let fbApp = null;
 let fbDb = null;
 let fbRtdb = null;
+let fbAuth = null;
 
 try {
   if (typeof firebase !== 'undefined') {
-    if (!firebase.apps.length) {
-      fbApp = firebase.initializeApp(firebaseConfig);
-    } else {
-      fbApp = firebase.app();
-    }
-    
+    fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+
     // Firestore
-    try {
-      fbDb = firebase.firestore();
-      console.log('✅ Firebase Cloud Firestore initialized successfully.');
-    } catch (e) {
-      console.warn('Firestore initialization notice:', e);
+    if (typeof firebase.firestore === 'function') {
+      try {
+        fbDb = firebase.firestore();
+      } catch (e) {
+        console.warn('Firestore initialization notice:', e);
+      }
     }
 
-    // Realtime Database (Fallback / Realtime sync)
-    try {
-      if (typeof firebase.database === 'function') {
+    // Realtime Database (Fallback / Sync)
+    if (typeof firebase.database === 'function') {
+      try {
         fbRtdb = firebase.database();
-        console.log('✅ Firebase Realtime Database initialized successfully.');
+      } catch (e) {
+        console.warn('Realtime Database notice:', e);
       }
-    } catch (e) {
-      console.warn('Realtime Database notice:', e);
     }
-  } else {
-    console.warn('Firebase SDK scripts not loaded on this page.');
+
+    // Firebase Authentication
+    if (typeof firebase.auth === 'function') {
+      try {
+        fbAuth = firebase.auth();
+      } catch (e) {
+        console.warn('Firebase Auth notice:', e);
+      }
+    }
   }
 } catch (err) {
   console.error('Firebase initialization error:', err);
 }
 
 /**
+ * Computes SHA-256 hex digest using Web Crypto API (used for resilient Firestore user verification fallback)
+ */
+async function hashStringSHA256(str) {
+  const normalized = String(str || '');
+  if (window.crypto && window.crypto.subtle) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(normalized);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map(b => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+  // Minimal deterministic fallback if crypto.subtle unavailable (e.g., insecure context)
+  let hash = 0;
+  for (let i = 0; i < normalized.length; i++) {
+    hash = ((hash << 5) - hash) + normalized.charCodeAt(i);
+    hash |= 0;
+  }
+  return 'h_' + Math.abs(hash).toString(16);
+}
+
+/**
+ * Normalizes an email into a safe Firestore/RTDB document ID
+ */
+function normalizeEmailKey(email) {
+  return String(email || '').trim().toLowerCase().replace(/[.#$\[\]/]/g, '_');
+}
+
+/**
  * Saves a customer checkout order to Firebase
- * @param {Object} orderData
- * @returns {Promise<string>} Order ID or document reference
  */
 async function saveOrderToFirebase(orderData) {
+  const normalizedEmail = (orderData.email || '').trim().toLowerCase();
   const enhancedOrder = {
     ...orderData,
+    userEmail: normalizedEmail,
     status: orderData.status || 'Pending',
     createdAt: new Date().toISOString(),
     timestamp: Date.now()
@@ -67,44 +103,75 @@ async function saveOrderToFirebase(orderData) {
 
   let savedId = orderData.orderId;
 
-  // 1. Save to Cloud Firestore
   if (fbDb) {
     try {
       await fbDb.collection('orders').doc(orderData.orderId).set(enhancedOrder);
-      console.log('📦 Order saved to Firestore:', orderData.orderId);
       savedId = orderData.orderId;
     } catch (fsErr) {
-      console.warn('Firestore save failed, trying Realtime Database fallback:', fsErr);
+      console.warn('Firestore order save failed, trying RTDB:', fsErr);
     }
   }
 
-  // 2. Save to Realtime Database as backup / sync
   if (fbRtdb) {
     try {
       await fbRtdb.ref('orders/' + orderData.orderId).set(enhancedOrder);
-      console.log('📦 Order synced to Realtime Database:', orderData.orderId);
       savedId = orderData.orderId;
     } catch (rtErr) {
-      console.warn('Realtime Database save error:', rtErr);
+      console.warn('RTDB order save notice:', rtErr);
     }
   }
 
-  // 3. Local fallback copy in localStorage so admin always works even offline
   try {
-    const existingOrders = JSON.parse(localStorage.getItem('tme_saved_orders') || '[]');
-    existingOrders.unshift(enhancedOrder);
-    localStorage.setItem('tme_saved_orders', JSON.stringify(existingOrders));
+    const existingOrders = getLocalOrders();
+    const filtered = existingOrders.filter(o => o.orderId !== orderData.orderId);
+    filtered.unshift(enhancedOrder);
+    localStorage.setItem('tme_saved_orders', JSON.stringify(filtered));
   } catch (lsErr) {}
 
   return savedId;
 }
 
 /**
+ * Fetches orders belonging to a specific customer email or phone from Firebase + localStorage
+ */
+async function getUserOrdersFromFirebase(email, phone) {
+  const targetEmail = (email || '').trim().toLowerCase();
+  const targetPhone = (phone || '').replace(/[^0-9]/g, '');
+  const resultsMap = new Map();
+
+  const matchesCustomer = (order) => {
+    const oEmail = (order.userEmail || order.email || '').trim().toLowerCase();
+    const oPhone = (order.phone || '').replace(/[^0-9]/g, '');
+    if (targetEmail && oEmail === targetEmail) return true;
+    if (targetPhone && targetPhone.length >= 10 && oPhone.endsWith(targetPhone.slice(-10))) return true;
+    return false;
+  };
+
+  if (fbDb && targetEmail) {
+    try {
+      const snap = await fbDb.collection('orders').where('userEmail', '==', targetEmail).get();
+      snap.forEach(doc => {
+        const d = { id: doc.id, ...doc.data() };
+        resultsMap.set(d.orderId || d.id, d);
+      });
+    } catch (e) {
+      console.warn('Firestore user orders query notice:', e);
+    }
+  }
+
+  getLocalOrders().forEach(o => {
+    if (matchesCustomer(o) && !resultsMap.has(o.orderId || o.id)) {
+      resultsMap.set(o.orderId || o.id, o);
+    }
+  });
+
+  return Array.from(resultsMap.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+}
+
+/**
  * Real-time listener for Orders (Used by Admin Dashboard)
- * @param {Function} callback (ordersArray) => void
  */
 function listenToOrders(callback) {
-  // If Firestore is available, use onSnapshot for live real-time updates
   if (fbDb) {
     try {
       return fbDb.collection('orders').orderBy('timestamp', 'desc').onSnapshot((snapshot) => {
@@ -114,51 +181,52 @@ function listenToOrders(callback) {
         });
         callback(orders);
       }, (err) => {
-        console.warn('Firestore snapshot error, falling back to RTDB/local:', err);
-        fallbackListenOrders(callback);
+        console.warn('Firestore snapshot error, falling back:', err);
+        fallbackListenCollection('orders', 'tme_saved_orders', callback);
       });
     } catch (e) {
-      console.warn('Firestore listen setup error:', e);
-      fallbackListenOrders(callback);
+      fallbackListenCollection('orders', 'tme_saved_orders', callback);
     }
   } else {
-    fallbackListenOrders(callback);
+    fallbackListenCollection('orders', 'tme_saved_orders', callback);
   }
 }
 
-function fallbackListenOrders(callback) {
+function fallbackListenCollection(rtdbPath, localStorageKey, callback) {
   if (fbRtdb) {
     try {
-      fbRtdb.ref('orders').on('value', (snapshot) => {
+      fbRtdb.ref(rtdbPath).on('value', (snapshot) => {
         const val = snapshot.val();
         if (val) {
           const list = Object.keys(val).map(k => ({ id: k, ...val[k] }));
           list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
           callback(list);
         } else {
-          callback(getLocalOrders());
+          callback(getLocalList(localStorageKey));
         }
       });
       return;
     } catch (e) {}
   }
-  // Offline fallback
-  callback(getLocalOrders());
+  callback(getLocalList(localStorageKey));
 }
 
-function getLocalOrders() {
+function getLocalList(key) {
   try {
-    return JSON.parse(localStorage.getItem('tme_saved_orders') || '[]');
+    return JSON.parse(localStorage.getItem(key) || '[]');
   } catch (e) {
     return [];
   }
 }
 
+function getLocalOrders() {
+  return getLocalList('tme_saved_orders');
+}
+
 /**
- * Updates an order status (e.g. 'Pending' -> 'Confirmed' -> 'Dispatched' -> 'Delivered')
+ * Updates an order status
  */
 async function updateOrderStatus(orderId, newStatus) {
-  // Firestore
   if (fbDb) {
     try {
       await fbDb.collection('orders').doc(orderId).update({ status: newStatus });
@@ -167,17 +235,15 @@ async function updateOrderStatus(orderId, newStatus) {
     }
   }
 
-  // RTDB
   if (fbRtdb) {
     try {
       await fbRtdb.ref('orders/' + orderId).update({ status: newStatus });
     } catch (e) {}
   }
 
-  // Local storage
   try {
     const list = getLocalOrders();
-    const target = list.find(o => o.orderId === orderId);
+    const target = list.find(o => o.orderId === orderId || o.id === orderId);
     if (target) {
       target.status = newStatus;
       localStorage.setItem('tme_saved_orders', JSON.stringify(list));
@@ -186,23 +252,132 @@ async function updateOrderStatus(orderId, newStatus) {
 }
 
 /**
- * Saves a contact message to Firebase
+ * Deletes an order from Firebase + localStorage (Admin action)
+ */
+async function deleteOrderFromFirebase(orderId) {
+  if (fbDb) {
+    try {
+      await fbDb.collection('orders').doc(orderId).delete();
+    } catch (e) {
+      console.warn('Firestore delete error:', e);
+    }
+  }
+
+  if (fbRtdb) {
+    try {
+      await fbRtdb.ref('orders/' + orderId).remove();
+    } catch (e) {}
+  }
+
+  try {
+    const filtered = getLocalOrders().filter(o => o.orderId !== orderId && o.id !== orderId);
+    localStorage.setItem('tme_saved_orders', JSON.stringify(filtered));
+  } catch (e) {}
+}
+
+/**
+ * Saves a contact message to Firebase + localStorage
  */
 async function saveContactMessage(msgData) {
   const item = {
     ...msgData,
-    date: new Date().toISOString(),
+    id: 'MSG-' + Date.now(),
+    status: 'Unread',
+    date: new Date().toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' }),
+    createdAt: new Date().toISOString(),
     timestamp: Date.now()
   };
 
   if (fbDb) {
     try {
-      await fbDb.collection('messages').add(item);
-    } catch (e) {}
+      await fbDb.collection('messages').doc(item.id).set(item);
+    } catch (e) {
+      console.warn('Firestore message save notice:', e);
+    }
   }
   if (fbRtdb) {
     try {
-      await fbRtdb.ref('messages').push(item);
+      await fbRtdb.ref('messages/' + item.id).set(item);
     } catch (e) {}
+  }
+
+  try {
+    const list = getLocalList('tme_saved_messages');
+    list.unshift(item);
+    localStorage.setItem('tme_saved_messages', JSON.stringify(list));
+  } catch (e) {}
+
+  return item.id;
+}
+
+/**
+ * Real-time listener for Contact Messages (Admin Dashboard)
+ */
+function listenToMessages(callback) {
+  if (fbDb) {
+    try {
+      return fbDb.collection('messages').orderBy('timestamp', 'desc').onSnapshot((snapshot) => {
+        const msgs = [];
+        snapshot.forEach(doc => msgs.push({ id: doc.id, ...doc.data() }));
+        callback(msgs);
+      }, () => fallbackListenCollection('messages', 'tme_saved_messages', callback));
+    } catch (e) {
+      fallbackListenCollection('messages', 'tme_saved_messages', callback);
+    }
+  } else {
+    fallbackListenCollection('messages', 'tme_saved_messages', callback);
+  }
+}
+
+/**
+ * Saves a newsletter subscriber email to Firebase
+ */
+async function saveNewsletterSubscriber(email) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (!cleanEmail) return;
+  const docId = normalizeEmailKey(cleanEmail);
+  const subData = {
+    email: cleanEmail,
+    date: new Date().toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' }),
+    createdAt: new Date().toISOString(),
+    timestamp: Date.now()
+  };
+
+  if (fbDb) {
+    try {
+      await fbDb.collection('subscribers').doc(docId).set(subData, { merge: true });
+    } catch (e) {
+      console.warn('Newsletter Firestore save notice:', e);
+    }
+  }
+  if (fbRtdb) {
+    try {
+      await fbRtdb.ref('subscribers/' + docId).set(subData);
+    } catch (e) {}
+  }
+
+  try {
+    const list = getLocalList('tme_saved_subscribers').filter(s => s.email !== cleanEmail);
+    list.unshift(subData);
+    localStorage.setItem('tme_saved_subscribers', JSON.stringify(list));
+  } catch (e) {}
+}
+
+/**
+ * Real-time listener for Newsletter Subscribers (Admin Dashboard)
+ */
+function listenToSubscribers(callback) {
+  if (fbDb) {
+    try {
+      return fbDb.collection('subscribers').orderBy('timestamp', 'desc').onSnapshot((snapshot) => {
+        const subs = [];
+        snapshot.forEach(doc => subs.push({ id: doc.id, ...doc.data() }));
+        callback(subs);
+      }, () => fallbackListenCollection('subscribers', 'tme_saved_subscribers', callback));
+    } catch (e) {
+      fallbackListenCollection('subscribers', 'tme_saved_subscribers', callback);
+    }
+  } else {
+    fallbackListenCollection('subscribers', 'tme_saved_subscribers', callback);
   }
 }

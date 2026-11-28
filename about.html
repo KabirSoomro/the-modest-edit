@@ -43,6 +43,14 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="nav-account-btn" id="navAccountBtn" aria-label="Sign In or View Account">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="account-btn-label">Sign In</span>
+        </button>
+
         <a href="cart.html" class="nav-cart-btn" aria-label="View Shopping Cart">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -71,6 +79,7 @@
       <button type="button" class="mobile-close-btn" aria-label="Close menu">&times;</button>
     </div>
     <ul class="mobile-nav-links">
+      <li><a href="#" class="mobile-nav-link mobile-account-btn">👤 Sign In / My Account</a></li>
       <li><a href="index.html" class="mobile-nav-link">Home</a></li>
       <li><a href="shop.html" class="mobile-nav-link">Shop Catalog</a></li>
       <li><a href="shop.html?category=Winter%20Collection" class="mobile-nav-link">Winter Edit ❄️</a></li>
@@ -194,11 +203,11 @@
     <section class="about-section" id="product-worth">
       <div class="container container-narrow">
         <div class="section-header reveal-on-scroll">
-          <span class="section-tag">Unit Economics &amp; Pricing Strategy</span>
+          <span class="section-tag">Honest Pricing Philosophy</span>
           <h2 class="section-title">Product Worth &amp; Pricing Transparency</h2>
           <span class="gold-accent-line"></span>
           <p class="section-subtitle">
-            We believe our customers deserve to know exactly where every rupee goes. Here is the economic philosophy that separates The Modest Edit from traditional retail.
+            We believe our customers deserve to know exactly where every rupee goes. Here is the craftsmanship and fair-pricing philosophy that separates The Modest Edit from traditional retail.
           </p>
         </div>
 
@@ -207,12 +216,12 @@
             The Anatomy of a Fair Price
           </h3>
           <p style="font-size: 1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.75rem;">
-            In traditional brick-and-mortar retail across Lahore and Karachi, an abaya that costs <strong>Rs. 3,800</strong> to manufacture from premium imported fabric is typically priced at <strong>Rs. 8,500 to Rs. 11,000</strong>. This inflated markup covers commercial mall rents, distributor layers, air-conditioning overheads, and multi-tier retail commissions.
+            In traditional brick-and-mortar retail across Lahore and Karachi, an abaya that costs <strong>Rs. 3,800</strong> to craft from premium imported fabric is typically priced at <strong>Rs. 8,500 to Rs. 11,000</strong>. That retail markup pays for commercial mall rents, distributor layers, and showroom commissions rather than the garment itself.
           </p>
 
           <div style="background: var(--bg-pure); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.75rem; margin-bottom: 1.75rem;">
             <div style="font-weight: 700; color: var(--primary); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem;">
-              Direct Comparison Example: Premium Chiffon Abaya (SKU #1)
+              Direct Comparison: Premium Chiffon Abaya
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.95rem;">
               <div style="display: flex; justify-content: space-between; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-light);">
@@ -228,11 +237,11 @@
                 <strong>Rs. 450</strong>
               </div>
               <div style="display: flex; justify-content: space-between; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">
-                <span>Total Production Cost Price:</span>
+                <span>Direct Studio Craftsmanship Cost:</span>
                 <span style="color: #555;">Rs. 3,800</span>
               </div>
               <div style="display: flex; justify-content: space-between; padding-top: 0.5rem; font-size: 1.15rem; font-weight: 700;">
-                <span style="color: var(--primary-dark);">The Modest Edit Selling Price:</span>
+                <span style="color: var(--primary-dark);">The Modest Edit Price:</span>
                 <span style="color: var(--primary-dark);">Rs. 5,500</span>
               </div>
               <div style="display: flex; justify-content: space-between; color: #888; font-size: 0.9rem;">
@@ -243,51 +252,51 @@
           </div>
 
           <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; text-align: center;">
-            <strong>Value For You:</strong> A sustainable 31% operating gross margin allows us to pay living wages to our Faisalabad artisan network while giving our customers ~35% direct savings on boutique luxury.
+            <strong>Value For You:</strong> Selling directly from our studio allows us to pay living wages to our Faisalabad artisan network while giving our customers ~35% direct savings on boutique luxury.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Areas of Success (KPIs - 4 Cards Grid) -->
+    <!-- Brand Promises Grid -->
     <section class="kpi-section">
       <div class="container">
         <div class="section-header reveal-on-scroll">
-          <span class="section-tag">Brand Milestones &amp; Impact</span>
-          <h2 class="section-title">Standards of Excellence &amp; Growth Metrics</h2>
+          <span class="section-tag">Why Women Trust Us</span>
+          <h2 class="section-title">The Modest Edit Quality Promise</h2>
           <span class="gold-accent-line"></span>
           <p class="section-subtitle">
-            Measured benchmarks that demonstrate the structural commercial health and customer retention of our direct-to-consumer business model.
+            Every stitch, shade, and skincare serum is quality-checked in Hyderabad before reaching your doorstep anywhere in Pakistan.
           </p>
         </div>
 
         <div class="kpi-grid">
-          <!-- KPI 1 -->
+          <!-- Promise 1 -->
           <div class="kpi-card reveal-on-scroll delay-1">
-            <div class="kpi-value">42%</div>
-            <div class="kpi-title">High Repeat Purchase Rate</div>
-            <p class="kpi-desc">Over four in ten customers place a second order within 90 days, driven by recurring skincare replenishment and seasonal hijab color drops.</p>
+            <div class="kpi-value">100%</div>
+            <div class="kpi-title">Breathable Luxury Fabrics</div>
+            <p class="kpi-desc">Authentic Korean georgette chiffon, Dubai Nida, and lightweight summer crinkle linen engineered for Pakistan's warm climate.</p>
           </div>
 
-          <!-- KPI 2 -->
+          <!-- Promise 2 -->
           <div class="kpi-card reveal-on-scroll delay-2">
-            <div class="kpi-value">3 : 1</div>
-            <div class="kpi-title">Strong LTV to CAC Ratio</div>
-            <p class="kpi-desc">Customer Lifetime Value (Rs. 8,200) comfortably outpaces Customer Acquisition Cost (Rs. 2,650) via organic TikTok virality and community word-of-mouth.</p>
+            <div class="kpi-value">24&ndash;72h</div>
+            <div class="kpi-title">Tracked Express Delivery</div>
+            <p class="kpi-desc">Rapid Cash on Delivery dispatch across Karachi, Lahore, Islamabad, Hyderabad, and 80+ cities nationwide.</p>
           </div>
 
-          <!-- KPI 3 -->
+          <!-- Promise 3 -->
           <div class="kpi-card reveal-on-scroll delay-3">
-            <div class="kpi-value">Rs. 3,250</div>
-            <div class="kpi-title">High Average Order Value (AOV)</div>
-            <p class="kpi-desc">Our free shipping incentive at Rs. 3,000 naturally induces customers to combine an abaya with a hijab pack or serum, driving basket size.</p>
+            <div class="kpi-value">7 Days</div>
+            <div class="kpi-title">Hassle-Free Size Exchange</div>
+            <p class="kpi-desc">Need a different abaya length or sleeve fit? Our concierge arranges swift doorstep exchanges with zero stress.</p>
           </div>
 
-          <!-- KPI 4 -->
+          <!-- Promise 4 -->
           <div class="kpi-card reveal-on-scroll delay-4">
-            <div class="kpi-value">Top 5%</div>
-            <div class="kpi-title">Niche Category Authority</div>
-            <p class="kpi-desc">Regarded as the most trusted modest lifestyle brand among university students and young professionals across LUMS, IBA, and NUST campuses.</p>
+            <div class="kpi-value">4.9 / 5</div>
+            <div class="kpi-title">Loved Across Pakistan</div>
+            <p class="kpi-desc">Trusted by thousands of modest wear shoppers, working professionals, and beauty enthusiasts nationwide.</p>
           </div>
         </div>
       </div>
@@ -350,7 +359,7 @@
           <h4 class="footer-heading">The Brand</h4>
           <ul class="footer-links">
             <li><a href="about.html">Our Story &amp; Philosophy</a></li>
-            <li><a href="marketing.html">Marketing &amp; Growth Blueprint</a></li>
+            <li><a href="shop.html">Modest Styling Capsule</a></li>
             <li><a href="contact.html">Customer Care &amp; FAQs</a></li>
             <li><a href="cart.html">View Shopping Bag</a></li>
             <li><a href="checkout.html">Cash on Delivery Policy</a></li>
@@ -372,7 +381,7 @@
 
       <div class="footer-bottom">
         <div>
-          &copy; <span class="current-year">2026</span> <strong>The Modest Edit</strong>. Designed &amp; Developed by Kabir &bull; Pakistan.
+          &copy; <span class="current-year">2026</span> <strong>The Modest Edit</strong>. All Rights Reserved. Bespoke Modest Fashion &amp; Clean Skincare &bull; Pakistan.
         </div>
         <div>
           Currency: <strong>PKR (Rs.)</strong> &bull; Nationwide Delivery: Hyderabad &bull; Karachi &bull; Lahore &bull; Islamabad
@@ -381,9 +390,17 @@
     </div>
   </footer>
 
+  <!-- Firebase Cloud SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+
   <!-- Scripts -->
   <script src="js/products.js"></script>
   <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

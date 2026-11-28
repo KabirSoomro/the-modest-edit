@@ -43,6 +43,14 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="nav-account-btn" id="navAccountBtn" aria-label="Sign In or View Account">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="account-btn-label">Sign In</span>
+        </button>
+
         <a href="cart.html" class="nav-cart-btn" aria-label="View Shopping Cart">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -71,6 +79,7 @@
       <button type="button" class="mobile-close-btn" aria-label="Close menu">&times;</button>
     </div>
     <ul class="mobile-nav-links">
+      <li><a href="#" class="mobile-nav-link mobile-account-btn">👤 Sign In / My Account</a></li>
       <li><a href="index.html" class="mobile-nav-link">Home</a></li>
       <li><a href="shop.html" class="mobile-nav-link">Shop Catalog</a></li>
       <li><a href="shop.html?category=Winter%20Collection" class="mobile-nav-link">Winter Edit ❄️</a></li>
@@ -124,7 +133,7 @@
               </div>
               <div class="info-text-group">
                 <h4>Email Inquiries</h4>
-                <p>For custom bridal orders, wholesale inquiries, and student collaborations:</p>
+                <p>For custom bridal orders, wholesale inquiries, and brand collaborations:</p>
                 <a href="mailto:gkabeersoomro@gmail.com" style="color: var(--primary); font-weight: 600;">gkabeersoomro@gmail.com</a>
               </div>
             </div>
@@ -314,7 +323,7 @@
           <h4 class="footer-heading">The Brand</h4>
           <ul class="footer-links">
             <li><a href="about.html">Our Story &amp; Philosophy</a></li>
-            <li><a href="marketing.html">Marketing &amp; Growth Blueprint</a></li>
+            <li><a href="shop.html">Modest Styling Capsule</a></li>
             <li><a href="contact.html">Customer Care &amp; FAQs</a></li>
             <li><a href="cart.html">View Shopping Bag</a></li>
             <li><a href="checkout.html">Cash on Delivery Policy</a></li>
@@ -336,7 +345,7 @@
 
       <div class="footer-bottom">
         <div>
-          &copy; <span class="current-year">2026</span> <strong>The Modest Edit</strong>. Designed &amp; Developed by Kabir &bull; Pakistan.
+          &copy; <span class="current-year">2026</span> <strong>The Modest Edit</strong>. All Rights Reserved. Bespoke Modest Fashion &amp; Clean Skincare &bull; Pakistan.
         </div>
         <div>
           Currency: <strong>PKR (Rs.)</strong> &bull; Nationwide Delivery: Hyderabad &bull; Karachi &bull; Lahore &bull; Islamabad
@@ -345,9 +354,17 @@
     </div>
   </footer>
 
+  <!-- Firebase Cloud SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+
   <!-- Scripts -->
   <script src="js/products.js"></script>
   <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/main.js"></script>
 
   <!-- Contact Form Handler -->
@@ -355,10 +372,12 @@
     document.addEventListener('DOMContentLoaded', () => {
       const contactForm = document.getElementById('contactForm');
       if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+        contactForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const name = document.getElementById('contactName').value.trim();
           const email = document.getElementById('contactEmail').value.trim();
+          const phone = document.getElementById('contactPhone').value.trim();
+          const subject = document.getElementById('contactSubject').value;
           const message = document.getElementById('contactMessage').value.trim();
 
           if (!name || !email || !message) {
@@ -366,8 +385,13 @@
             return;
           }
 
-          // Success notification
-          showToast(`Shukriya ${name}! Your message has been received. Our Lahore concierge will reply within 24 hours.`, 'success', 4500);
+          if (typeof saveContactMessage === 'function') {
+            try {
+              await saveContactMessage({ name, email, phone: phone || 'N/A', subject, message });
+            } catch (err) {}
+          }
+
+          showToast(`Shukriya ${name}! Your message has been received. Our concierge team will reply within 24 hours.`, 'success', 4500);
           contactForm.reset();
         });
       }
