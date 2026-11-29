@@ -204,7 +204,7 @@
             <form id="formSignIn" class="auth-form-panel">
               <div class="auth-form-group">
                 <label class="auth-label" for="signInEmail">Email Address</label>
-                <input type="email" id="signInEmail" class="auth-input" placeholder="you@example.com" autocomplete="email" required>
+                <input type="email" id="signInEmail" class="auth-input" placeholder="e.g. gkabeersoomro@gmail.com" autocomplete="email" required>
               </div>
 
               <div class="auth-form-group">
@@ -231,17 +231,17 @@
             <form id="formSignUp" class="auth-form-panel" style="display: none;">
               <div class="auth-form-group">
                 <label class="auth-label" for="signUpName">Full Name</label>
-                <input type="text" id="signUpName" class="auth-input" placeholder="e.g. Ayesha Khan" autocomplete="name" required>
+                <input type="text" id="signUpName" class="auth-input" placeholder="e.g. Ghulam Kabir" autocomplete="name" required>
               </div>
 
               <div class="auth-form-group">
                 <label class="auth-label" for="signUpEmail">Email Address</label>
-                <input type="email" id="signUpEmail" class="auth-input" placeholder="you@example.com" autocomplete="email" required>
+                <input type="email" id="signUpEmail" class="auth-input" placeholder="e.g. gkabeersoomro@gmail.com" autocomplete="email" required>
               </div>
 
               <div class="auth-form-group">
                 <label class="auth-label" for="signUpPhone">Mobile Number (Pakistan)</label>
-                <input type="tel" id="signUpPhone" class="auth-input" placeholder="03XX-XXXXXXX" autocomplete="tel" required>
+                <input type="tel" id="signUpPhone" class="auth-input" placeholder="03168465697" autocomplete="tel" required>
               </div>
 
               <div class="auth-form-group">
