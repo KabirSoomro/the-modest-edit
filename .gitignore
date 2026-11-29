@@ -20,5 +20,6 @@ yarn-error.log*
 
 # Antigravity / temporary files
 .gemini/
+.firebase/
 *.tmp
 *.log
